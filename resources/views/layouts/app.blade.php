@@ -202,6 +202,8 @@
             <a href="{{ route('admin.dashboard') }}" class="nav-link {{ $current === 'admin.dashboard' ? 'active' : '' }}">Admin Home</a>
             <a href="{{ route('admin.reports.index') }}" class="nav-link {{ $current === 'admin.reports.index' ? 'active' : '' }}">Wellbeing Report</a>
             <a href="{{ route('admin.users.index') }}" class="nav-link {{ $current === 'admin.users.index' ? 'active' : '' }}">Users</a>
+            <a href="{{ route('admin.students.index') }}" class="nav-link {{ $current === 'admin.students.index' ? 'active' : '' }}">Manage Students</a>
+            <a href="{{ route('admin.assignments.index') }}" class="nav-link {{ $current === 'admin.assignments.index' ? 'active' : '' }}">Assign Counsellors</a>
             <a href="{{ route('admin.academic.index') }}" class="nav-link {{ $current === 'admin.academic.index' ? 'active' : '' }}">Academic Records</a>
             <a href="{{ route('admin.lms.index') }}" class="nav-link {{ $current === 'admin.lms.index' ? 'active' : '' }}">LMS Engagement</a>
             <a href="{{ route('admin.financial.index') }}" class="nav-link {{ $current === 'admin.financial.index' ? 'active' : '' }}">Financial Records</a>
@@ -233,9 +235,7 @@
             @endif
 
             @if (session('temp_password'))
-                <div class="alert alert-warning">
-                    Account created. Temporary password: <strong>{{ session('temp_password') }}</strong>
-                </div>
+                <div class="alert alert-warning">{{ session('temp_password') }}</div>
             @endif
 
             @yield('content')

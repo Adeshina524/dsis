@@ -39,6 +39,7 @@ class WellbeingScoringService
 
         $subscaleScores = [
             'psychological_score' => $psychScore,
+            'agitation_score'      => $raw['agitation'],
             'academic_score'      => $raw['academic'],
             'financial_score'     => $raw['financial'],
             'physical_score'      => $raw['physical'],

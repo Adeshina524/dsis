@@ -16,19 +16,19 @@ class AuthController extends Controller
     public function login(Request $request)
     {
         $credentials = $request->validate([
-            'email' => ['required', 'email'],
+            'username' => ['required', 'string'],
             'password' => ['required', 'string'],
         ]);
 
         if (! Auth::attempt($credentials)) {
-            return back()->withErrors(['email' => 'Those credentials don\'t match our records.'])->onlyInput('email');
+            return back()->withErrors(['username' => 'Those credentials don\'t match our records.'])->onlyInput('username');
         }
 
         $user = Auth::user();
 
         if (! $user->is_active) {
             Auth::logout();
-            return back()->withErrors(['email' => 'Your account has been deactivated.']);
+            return back()->withErrors(['username' => 'Your account has been deactivated.']);
         }
 
         $request->session()->regenerate();

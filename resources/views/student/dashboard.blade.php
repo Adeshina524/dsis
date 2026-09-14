@@ -6,6 +6,35 @@
 <h3 class="mb-1">Welcome, {{ $student?->fullName() ?? auth()->user()->name }}</h3>
 <p class="text-muted mb-4">{{ $student?->matric_no }} — {{ $student?->department }}, {{ $student?->level }} Level</p>
 
+<div class="card mb-3">
+    <div class="card-body d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3">
+        <div>
+            <h6 class="mb-1">Your Current Status</h6>
+            @if ($latestRisk)
+                <span class="badge bg-{{ $latestRisk->risk_tier === 'high' ? 'danger' : ($latestRisk->risk_tier === 'moderate' ? 'warning' : 'success') }} text-capitalize fs-6 px-3 py-2">
+                    {{ $latestRisk->risk_tier }} Risk
+                </span>
+                <span class="text-muted small ms-2">as of {{ $latestRisk->score_date->format('d M Y') }}</span>
+            @else
+                <span class="text-muted">Not yet scored. Submit the survey to get started.</span>
+            @endif
+        </div>
+    </div>
+</div>
+
+@if (!empty($recommendations))
+<div class="card mb-3">
+    <div class="card-body">
+        <h6 class="card-title">Suggested for You</h6>
+        <ul class="mb-0 ps-3">
+            @foreach ($recommendations as $rec)
+                <li class="small mb-1">{{ $rec }}</li>
+            @endforeach
+        </ul>
+    </div>
+</div>
+@endif
+
 <div class="row g-3 mb-4">
     <div class="col-12 col-md-7">
         <div class="card h-100">

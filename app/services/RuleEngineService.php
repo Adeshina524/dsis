@@ -30,6 +30,9 @@ class RuleEngineService
         if (($f['attendance_pct'] ?? 100) <= 30 && ($f['assignments_late_pct'] ?? 0) >= 80 && ($f['logins_per_week'] ?? 99) <= 1) {
             $triggered[] = 'R-H04';
         }
+        if (($f['pss_score'] ?? 0) >= 27 || ($f['dass_score'] ?? 0) >= 26) {
+            $triggered[] = 'R-H05';
+        }
 
         if (! empty($triggered)) {
             return ['tier' => 'high', 'triggered_rules' => $triggered];

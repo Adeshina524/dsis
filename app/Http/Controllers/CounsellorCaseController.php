@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\CounsellorCase;
 use App\Models\Student;
 use Illuminate\Http\Request;
+use App\Models\CaseUpdate;
 
 class CounsellorCaseController extends Controller
 {
@@ -51,6 +52,22 @@ class CounsellorCaseController extends Controller
 
         $case->update($validated);
 
+        // Log this change to the permanent history, regardless of what happens
+        // to the 'outcome' column afterward.
+        CaseUpdate::create([
+            'case_id'    => $case->case_id,
+            'updated_by' => auth()->id(),
+            'status'     => $validated['status'],
+            'notes'      => $validated['outcome'] ?? null,
+        ]);
+
         return back()->with('status', 'Case updated.');
+    }
+
+    public function show(CounsellorCase $case)
+    {
+        $case->load(['student', 'counsellor', 'updates.updatedBy']);
+
+        return view('counsellor.cases.show', compact('case'));
     }
 }

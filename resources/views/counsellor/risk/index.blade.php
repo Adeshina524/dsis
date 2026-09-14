@@ -21,13 +21,13 @@
 <div class="table-responsive-wrap">
 <table class="table table-bordered bg-white">
     <thead>
-        <tr><th>Student</th><th>Department</th><th>Level</th><th>Risk Tier</th><th>Score Date</th></tr>
+        <tr><th>Student</th><th>Department</th><th>Level</th><th>Final Tier</th><th>Rule Engine</th><th>Random Forest</th><th>Model</th><th>Score Date</th></tr>
     </thead>
     <tbody>
         @foreach ($students as $student)
             @php $latest = $student->riskScores->first(); @endphp
             <tr class="{{ $latest?->risk_tier === 'high' ? 'table-danger' : ($latest?->risk_tier === 'moderate' ? 'table-warning' : '') }}">
-                <td>{{ $student->matric_no }} — {{ $student->fullName() }}</td>
+                <td><a href="{{ route('counsellor.students.show', $student) }}">{{ $student->matric_no }} — {{ $student->fullName() }}</a></td>
                 <td>{{ $student->department }}</td>
                 <td>{{ $student->level }}</td>
                 <td>
@@ -36,9 +36,31 @@
                             {{ $latest->risk_tier }}
                         </span>
                     @else
-                        <span class="text-muted">Not yet scored</span>
+                        <span class="text-muted">Not scored</span>
                     @endif
                 </td>
+                <td>
+                    @if ($latest?->rule_tier)
+                        <span class="badge bg-{{ $latest->rule_tier === 'high' ? 'danger' : ($latest->rule_tier === 'moderate' ? 'warning' : 'success') }} text-capitalize" style="opacity:0.75;" title="{{ implode(', ', $latest->triggered_rules ?? []) }}">
+                            {{ $latest->rule_tier }}
+                        </span>
+                        @if (!empty($latest->triggered_rules))
+                            <div class="small text-muted mt-1">{{ implode(', ', $latest->triggered_rules) }}</div>
+                        @endif
+                    @else
+                        <span class="text-muted small">—</span>
+                    @endif
+                </td>
+                <td>
+                    @if ($latest?->rf_tier)
+                        <span class="badge bg-{{ $latest->rf_tier === 'high' ? 'danger' : ($latest->rf_tier === 'moderate' ? 'warning' : 'success') }} text-capitalize" style="opacity:0.75;">
+                            {{ $latest->rf_tier }}
+                        </span>
+                    @else
+                        <span class="text-muted small">—</span>
+                    @endif
+                </td>
+                <td><small class="text-muted">{{ $latest?->model_version ?? '—' }}</small></td>
                 <td>{{ $latest?->score_date?->format('d M Y') ?? '—' }}</td>
             </tr>
         @endforeach

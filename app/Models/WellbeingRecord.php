@@ -11,7 +11,7 @@ class WellbeingRecord extends Model
 
     protected $fillable = [
         'student_id', 'survey_date', 'academic_score', 'psychological_score',
-        'financial_score', 'social_score', 'physical_score', 'composite_score', 'raw_responses',
+        'financial_score', 'social_score', 'physical_score', 'composite_score', 'raw_responses','agitation_score',
     ];
 
     protected function casts(): array

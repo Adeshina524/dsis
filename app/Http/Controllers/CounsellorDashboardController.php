@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Alert;
 use App\Models\CounsellorCase;
 use App\Models\RiskScore;
+use App\Models\Student;
 use Illuminate\Support\Facades\DB;
 
 class CounsellorDashboardController extends Controller
@@ -18,11 +19,23 @@ class CounsellorDashboardController extends Controller
 
         $latestScores = RiskScore::whereIn('score_id', $latestScoreIds)->get();
 
-        $highCount = $latestScores->where('risk_tier', 'high')->count();
+        $highCount     = $latestScores->where('risk_tier', 'high')->count();
         $moderateCount = $latestScores->where('risk_tier', 'moderate')->count();
-        $openCases = CounsellorCase::where('status', '!=', 'closed')->count();
-        $recentAlerts = Alert::with('student')->latest('generated_at')->take(5)->get();
+        $openCases     = CounsellorCase::where('status', '!=', 'closed')->count();
+        $recentAlerts  = Alert::with('student')->latest('generated_at')->take(5)->get();
 
-        return view('counsellor.dashboard', compact('highCount', 'moderateCount', 'openCases', 'recentAlerts'));
+        $myAssignedCount = Student::where('assigned_counsellor_id', auth()->id())->count();
+
+        $myFlaggedAssigned = Student::where('assigned_counsellor_id', auth()->id())
+            ->whereHas('riskScores', function ($q) use ($latestScoreIds) {
+                $q->whereIn('score_id', $latestScoreIds)->whereIn('risk_tier', ['moderate', 'high']);
+            })
+            ->with(['riskScores' => fn ($q) => $q->latest('score_id')->limit(1)])
+            ->get();
+
+        return view('counsellor.dashboard', compact(
+            'highCount', 'moderateCount', 'openCases', 'recentAlerts',
+            'myAssignedCount', 'myFlaggedAssigned'
+        ));
     }
 }

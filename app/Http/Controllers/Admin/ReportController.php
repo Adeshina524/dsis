@@ -11,7 +11,49 @@ class ReportController extends Controller
 {
     public function index()
     {
-        // Get only each student's most recent risk score
+        return view('admin.reports.index', $this->reportData());
+    }
+
+    public function printView()
+    {
+        return view('admin.reports.print', $this->reportData());
+    }
+
+    public function exportCsv()
+    {
+        $data = $this->reportData();
+
+        $filename = 'wellbeing_report_' . now()->format('Y-m-d_His') . '.csv';
+
+        $headers = [
+            'Content-Type' => 'text/csv',
+            'Content-Disposition' => "attachment; filename=\"$filename\"",
+        ];
+
+        $callback = function () use ($data) {
+            $handle = fopen('php://output', 'w');
+            fputcsv($handle, ['Matric No', 'Name', 'Department', 'Level', 'Risk Tier', 'Risk Value', 'Score Date']);
+
+            foreach ($data['flagged'] as $score) {
+                fputcsv($handle, [
+                    $score->student->matric_no,
+                    $score->student->fullName(),
+                    $score->student->department,
+                    $score->student->level,
+                    ucfirst($score->risk_tier),
+                    $score->risk_value,
+                    $score->score_date->format('Y-m-d'),
+                ]);
+            }
+
+            fclose($handle);
+        };
+
+        return response()->stream($callback, 200, $headers);
+    }
+
+    private function reportData(): array
+    {
         $latestScoreIds = DB::table('risk_scores')
             ->selectRaw('MAX(score_id) as score_id')
             ->groupBy('student_id')
@@ -40,8 +82,6 @@ class ReportController extends Controller
             ->whereIn('risk_tier', ['moderate', 'high'])
             ->sortByDesc('risk_value');
 
-        return view('admin.reports.index', compact(
-            'totalStudents', 'unscored', 'tierCounts', 'byDepartment', 'flagged'
-        ));
+        return compact('totalStudents', 'unscored', 'tierCounts', 'byDepartment', 'flagged');
     }
 }

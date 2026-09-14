@@ -32,6 +32,11 @@ class User extends Authenticatable
         return $this->hasOne(Student::class);
     }
 
+    public function assignedStudents(): HasMany
+    {
+        return $this->hasMany(Student::class, 'assigned_counsellor_id');
+    }
+
     // Cases where this user is the assigned counsellor
     public function counsellorCases(): HasMany
     {

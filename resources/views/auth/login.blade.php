@@ -104,8 +104,8 @@
             <form method="POST" action="{{ route('login') }}">
                 @csrf
                 <div class="mb-3">
-                    <label class="form-label small fw-semibold">Email</label>
-                    <input type="email" name="email" value="{{ old('email') }}" class="form-control" required autofocus>
+                    <label class="form-label small text-muted">Matric Number / Username</label>
+                    <input type="text" name="username" value="{{ old('username') }}" class="form-control form-control-lg" placeholder="e.g. CSC/20/2345" required autofocus>
                 </div>
                 <div class="mb-3">
                     <label class="form-label small fw-semibold">Password</label>
@@ -113,10 +113,6 @@
                 </div>
                 <button type="submit" class="btn btn-primary w-100 mt-2">Log In</button>
             </form>
-
-            <p class="text-center mt-4 mb-0 small text-muted">
-                Not registered? <a href="{{ route('register') }}" class="fw-semibold" style="color: var(--dsis-primary, #14532d);">Create a student account</a>
-            </p>
         </div>
     </div>
 </div>

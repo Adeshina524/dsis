@@ -14,7 +14,7 @@ class RiskScoreController extends Controller
         $tier = $request->query('tier');
 
         $students = Student::with(['riskScores' => function ($query) {
-            $query->latest('score_date')->limit(1);
+            $query->latest('score_id')->limit(1);
         }])->get();
 
         if ($tier) {

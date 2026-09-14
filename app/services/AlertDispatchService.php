@@ -16,15 +16,13 @@ class AlertDispatchService
     {
         $student = $alert->student;
 
-        // 1. Email to the student
         try {
-            Mail::to($student->user->email ?? null)->send(new WellbeingCheckInMail($student));
+            Mail::to($student->user->email ?? null)->queue(new WellbeingCheckInMail($student));
             $alert->email_status = 'sent';
         } catch (\Throwable $e) {
             $alert->email_status = 'failed';
         }
 
-        // 2. SMS to the student
         $phone = $student->user->phone ?? null;
         if ($phone) {
             $sent = $this->sms->send(
@@ -38,16 +36,15 @@ class AlertDispatchService
 
         $alert->save();
 
-        // 3. Notify active counsellors (best-effort; not individually tracked in the schema)
         $riskScore = $student->riskScores()->latest('score_date')->first();
 
         if ($riskScore) {
             User::where('role', 'counsellor')->where('is_active', true)->get()
                 ->each(function (User $counsellor) use ($riskScore) {
                     try {
-                        Mail::to($counsellor->email)->send(new CounsellorAlertMail($riskScore));
+                        Mail::to($counsellor->email)->queue(new CounsellorAlertMail($riskScore));
                     } catch (\Throwable $e) {
-                        // best-effort — doesn't block the student-facing alert above
+                        // best-effort
                     }
                 });
         }

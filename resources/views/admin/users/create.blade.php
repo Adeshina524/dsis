@@ -51,6 +51,17 @@
                         <input type="text" name="department" value="{{ old('department') }}" class="form-control">
                     </div>
 
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Password</label>
+                            <input type="password" name="password" class="form-control" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Confirm Password</label>
+                            <input type="password" name="password_confirmation" class="form-control" required>
+                        </div>
+                    </div>
+
                     <button type="submit" class="btn btn-primary w-100">Create Account</button>
                 </form>
             </div>

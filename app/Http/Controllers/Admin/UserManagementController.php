@@ -28,29 +28,28 @@ class UserManagementController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'username' => ['required', 'string', 'max:50', 'unique:users,username'],
-            'email' => ['required', 'email', 'max:255', 'unique:users,email'],
-            'phone' => ['nullable', 'string', 'max:20'],
-            'role' => ['required', 'in:counsellor,admin'],
+            'username'   => ['required', 'string', 'max:50', 'unique:users,username'],
+            'email'      => ['required', 'email', 'max:255', 'unique:users,email'],
+            'phone'      => ['nullable', 'string', 'max:20'],
+            'role'       => ['required', 'in:counsellor,admin'],
             'department' => ['nullable', 'string', 'max:150'],
+            'password'   => ['required', 'string', 'min:8', 'confirmed'],
         ]);
 
-        $tempPassword = Str::password(12);
-
         User::create([
-            'name' => $validated['username'],
-            'username' => $validated['username'],
-            'email' => $validated['email'],
-            'phone' => $validated['phone'] ?? null,
-            'role' => $validated['role'],
+            'name'       => $validated['username'],
+            'username'   => $validated['username'],
+            'email'      => $validated['email'],
+            'phone'      => $validated['phone'] ?? null,
+            'role'       => $validated['role'],
             'department' => $validated['department'] ?? null,
-            'password' => Hash::make($tempPassword),
-            'is_active' => true,
+            'password'   => Hash::make($validated['password']),
+            'is_active'  => true,
         ]);
 
         return redirect()
             ->route('admin.users.index')
-            ->with('temp_password', $tempPassword);
+            ->with('status', "Account created for {$validated['username']}.");
     }
 
     public function deactivate(User $user)

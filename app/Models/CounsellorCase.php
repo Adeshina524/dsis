@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class CounsellorCase extends Model
 {
@@ -33,5 +34,10 @@ class CounsellorCase extends Model
     public function counsellor(): BelongsTo
     {
         return $this->belongsTo(User::class, 'counsellor_id');
+    }
+
+    public function updates(): HasMany
+    {
+        return $this->hasMany(CaseUpdate::class, 'case_id', 'case_id')->latest('update_id');
     }
 }

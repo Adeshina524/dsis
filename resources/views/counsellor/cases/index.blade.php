@@ -112,12 +112,15 @@
         <div class="card-body">
             <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
                 <div>
-                    <div class="fw-semibold">{{ $case->student->fullName() }}</div>
+                    <div class="fw-semibold"><a href="{{ route('counsellor.students.show', $case->student) }}" class="text-decoration-none">{{ $case->student->fullName() }}</a></div>
                     <small class="text-muted">{{ $case->student->matric_no }} &middot; Opened {{ $case->open_date->format('d M Y') }} by {{ $case->counsellor->name }}</small>
                 </div>
-                <span class="badge bg-{{ $case->status === 'closed' ? 'secondary' : ($case->status === 'monitoring' ? 'warning' : 'success') }} text-capitalize align-self-start">
-                    {{ $case->status }}
-                </span>
+                <div class="d-flex align-items-center gap-2 align-self-start">
+                    <span class="badge bg-{{ $case->status === 'closed' ? 'secondary' : ($case->status === 'monitoring' ? 'warning' : 'success') }} text-capitalize">
+                        {{ $case->status }}
+                    </span>
+                    <a href="{{ route('counsellor.cases.show', $case) }}" class="small">View History</a>
+                </div>
             </div>
 
             <div class="d-flex align-items-center gap-3 flex-wrap mt-3 mb-2">

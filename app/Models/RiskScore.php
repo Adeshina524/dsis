@@ -10,13 +10,14 @@ class RiskScore extends Model
     protected $primaryKey = 'score_id';
 
     protected $fillable = [
-        'student_id', 'score_date', 'risk_value', 'risk_tier', 'rule_tier', 'rf_tier', 'model_version',
+        'student_id', 'score_date', 'risk_value', 'risk_tier', 'rule_tier', 'rf_tier', 'model_version', 'triggered_rules',
     ];
 
     protected function casts(): array
     {
         return [
             'score_date' => 'date',
+            'triggered_rules' => 'array',
         ];
     }
 
@@ -29,4 +30,5 @@ class RiskScore extends Model
     {
         return in_array($this->risk_tier, ['moderate', 'high']);
     }
+    
 }

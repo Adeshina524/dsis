@@ -11,7 +11,7 @@ class Student extends Model
     protected $primaryKey = 'student_id';
 
     protected $fillable = [
-        'user_id', 'matric_no', 'firstname', 'lastname', 'gender', 'accommodation_type', 'department', 'level', 'enrolment_date',
+        'user_id', 'matric_no', 'firstname', 'lastname', 'gender', 'accommodation_type', 'department', 'level', 'enrolment_date', 'assigned_counsellor_id',
     ];
 
     protected function casts(): array
@@ -64,5 +64,10 @@ class Student extends Model
     public function fullName(): string
     {
         return "{$this->firstname} {$this->lastname}";
+    }
+
+    public function assignedCounsellor(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'assigned_counsellor_id');
     }
 }

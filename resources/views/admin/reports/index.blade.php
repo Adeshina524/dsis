@@ -107,7 +107,10 @@
 
 <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
     <h3 class="mb-0">Wellbeing Report</h3>
-    <span class="text-muted small">Generated {{ now()->format('d M Y, H:i') }}</span>
+    <div class="d-flex gap-2">
+        <a href="{{ route('admin.reports.exportCsv') }}" class="btn btn-sm btn-outline-primary">Download CSV</a>
+        <a href="{{ route('admin.reports.print') }}" target="_blank" class="btn btn-sm btn-outline-primary">Print / Save PDF</a>
+    </div>
 </div>
 
 {{-- Stat cards --}}
